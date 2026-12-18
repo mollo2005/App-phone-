@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر التحصيل والمنتجات والتليفونات والصيانة</title>
+<meta name="description" content="نظام إدارة حسابات العملاء والتحصيل، مخزون المنتجات، أسعار التليفونات، وقسم الصيانة">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="دفتر التحصيل">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f7;
+  --bg-grad:radial-gradient(1100px 420px at 85% -60px, rgba(29,78,216,.12), transparent 65%),
+             radial-gradient(900px 380px at 10% 0%, rgba(15,118,110,.08), transparent 60%);
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --ink:#0f172a;
+  --muted:#526077;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --accent:#1d4ed8;
+  --accent-2:#1e40af;
+  --accent-soft:rgba(29,78,216,.09);
+  --accent-ink:#ffffff;
+  --owed:#b91c1c;
+  --owed-bg:#fef2f2;
+  --late:#a16207;
+  --late-bg:#fefce8;
+  --paid:#0f766e;
+  --paid-bg:#f0fdfa;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.03);
+  --shadow-md:0 8px 24px rgba(15,23,42,.06), 0 2px 6px rgba(15,23,42,.04);
+  --radius-xl:18px;
+  --radius-lg:14px;
+  --radius-md:11px;
+  --font-display:"Cairo","Segoe UI",Tahoma,sans-serif;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b111e;
+  --bg-grad:radial-gradient(1100px 420px at 85% -60px, rgba(96,165,250,.14), transparent 65%),
+             radial-gradient(900px 380px at 10% 0%, rgba(45,212,191,.08), transparent 60%);
+  --surface:#131c2e;--surface-2:#19243a;--ink:#f1f5f9;--muted:#94a3b8;--line:#24324a;--line-strong:#334155;
+  --accent:#60a5fa;--accent-2:#3b82f6;--accent-soft:rgba(96,165,250,.14);--accent-ink:#071124;
+  --owed:#f87171;--owed-bg:rgba(248,113,113,.14);--late:#fbbf24;--late-bg:rgba(251,191,36,.14);--paid:#34d399;--paid-bg:rgba(52,211,153,.14);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.25);--shadow-md:0 10px 28px rgba(0,0,0,.35);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b111e;
+  --bg-grad:radial-gradient(1100px 420px at 85% -60px, rgba(96,165,250,.14), transparent 65%),
+             radial-gradient(900px 380px at 10% 0%, rgba(45,212,191,.08), transparent 60%);
+  --surface:#131c2e;--surface-2:#19243a;--ink:#f1f5f9;--muted:#94a3b8;--line:#24324a;--line-strong:#334155;
+  --accent:#60a5fa;--accent-2:#3b82f6;--accent-soft:rgba(96,165,250,.14);--accent-ink:#071124;
+  --owed:#f87171;--owed-bg:rgba(248,113,113,.14);--late:#fbbf24;--late-bg:rgba(251,191,36,.14);--paid:#34d399;--paid-bg:rgba(52,211,153,.14);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.25);--shadow-md:0 10px 28px rgba(0,0,0,.35);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{direction:rtl}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-top:max(18px,env(safe-area-inset-top,0px));
+  padding-bottom:max(52px,env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.25}
+h1{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.18rem;font-weight:700}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .14s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease}
+button:active:not(:disabled){transform:scale(.985)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Top Brand Header */
+header.top{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  padding:16px 18px;
+  box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand-box{display:flex;align-items:center;gap:12px}
+.brand-badge{
+  width:46px;height:46px;border-radius:14px;flex:0 0 46px;
+  background:linear-gradient(135deg, var(--accent), var(--paid));
+  color:#ffffff;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:800;font-size:1.2rem;
+  box-shadow:0 6px 16px rgba(29,78,216,.24);
+}
+header.top p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Navigation Tabs */
+.tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  background:var(--surface);border:1px solid var(--line);padding:6px;
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);
+}
+.tab-btn{
+  border:0;background:transparent;border-radius:10px;padding:10px 8px;
+  font-family:var(--font-display);font-weight:700;font-size:.9rem;min-height:44px;
+  color:var(--muted);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.tab-btn:hover{background:var(--surface-2);color:var(--ink)}
+.tab-btn[aria-selected="true"]{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#ffffff;
+  box-shadow:0 4px 12px rgba(29,78,216,.25);
+}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}.tab-btn{font-size:.86rem}}
+
+/* Buttons */
+.btn{
+  border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-md);
+  padding:10px 15px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--surface-2)}
+.btn.primary{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color:transparent;color:#ffffff;box-shadow:0 4px 12px rgba(29,78,216,.22);
+}
+.btn.primary:hover:not(:disabled){box-shadow:0 6px 16px rgba(29,78,216,.3)}
+.btn.good{background:var(--paid);border-color:var(--paid);color:#ffffff}
+.btn.danger{color:var(--owed);border-color:color-mix(in srgb, var(--owed) 45%, var(--line));background:var(--owed-bg)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:.85rem;border-radius:9px}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+
+/* Summary Stats */
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.summary.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:14px 16px;min-width:0;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.stat::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--line-strong)}
+.stat.main::before{background:var(--owed)}
+.stat.good::before{background:var(--paid)}
+.stat .k{font-size:.78rem;font-weight:600;color:var(--muted)}
+.stat .v{font-family:var(--font-display);font-weight:800;font-size:1.28rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.stat.main .v{color:var(--owed)}
+.stat.good .v{color:var(--paid)}
+.stat small{font-size:.74rem;font-weight:600;color:var(--muted);font-family:var(--font-body)}
+@media(max-width:600px){.summary,.summary.four{grid-template-columns:1fr 1fr}.stat.main{grid-column:1/-1}}
+
+/* Search & Filter Chips */
+.tools{display:flex;flex-direction:column;gap:10px}
+.search{
+  width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-md);
+  padding:11px 15px;min-height:46px;box-shadow:var(--shadow-sm);
+}
+.search:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:6px 14px;font-size:.85rem;font-weight:600;min-height:36px;color:var(--muted);
+}
+.chip:hover{color:var(--ink);border-color:var(--line-strong)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Customer Rows */
+.list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.row{
+  width:100%;text-align:start;display:flex;align-items:center;gap:12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:14px 16px;min-width:0;box-shadow:var(--shadow-sm);
+}
+.row:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.row .who{flex:1;min-width:0}
+.row .name{font-family:var(--font-display);font-weight:700;font-size:1.02rem;overflow-wrap:anywhere}
+.row .meta{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+.row .bal{font-family:var(--font-display);font-weight:800;font-size:1.12rem;white-space:nowrap}
+
+/* Product Cards */
+.prod-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:15px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sm);
+}
+.prod-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.prod-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.prod-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m-box{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.m-box .mk{font-size:.74rem;color:var(--muted);font-weight:600}
+.m-box .mv{font-family:var(--font-display);font-weight:800;font-size:1.05rem;margin-top:2px;overflow-wrap:anywhere}
+
+/* Phone Catalog Cards */
+.phone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.phone-grid{grid-template-columns:1fr}}
+.phone-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);
+  padding:15px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow-sm);
+}
+.phone-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.phone-head{display:flex;gap:12px;align-items:flex-start}
+.phone-thumb{
+  width:84px;height:106px;flex:0 0 84px;border-radius:13px;
+  background:var(--surface-2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.phone-thumb img{width:100%;height:100%;object-fit:cover}
+.phone-info{flex:1;min-width:0}
+.phone-brand{font-size:.76rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.phone-name{font-family:var(--font-display);font-weight:800;font-size:1.1rem;line-height:1.25;margin-top:1px}
+.phone-price{font-family:var(--font-display);font-weight:800;font-size:1.16rem;color:var(--paid);margin-top:4px}
+.spec-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px;font-size:.82rem}
+.spec-item b{color:var(--muted);font-weight:600;display:block;font-size:.72rem}
+.variant-row{display:flex;flex-wrap:wrap;gap:6px}
+.variant-chip{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.8rem;display:inline-flex;align-items:center;gap:6px}
+.variant-chip strong{color:var(--paid);font-family:var(--font-display)}
+
+/* Repair Cards */
+.repair-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);
+  padding:16px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow-sm);
+}
+.repair-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.repair-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.repair-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.repair-formula{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.9rem}
+.repair-formula b{color:var(--accent);display:block;font-size:.75rem;margin-bottom:2px}
+.pass-box{
+  background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:11px;
+  padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.88rem;
+}
+.pass-code{
+  font-family:var(--font-display);font-weight:800;color:var(--accent);
+  background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:2px 9px;
+}
+
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;margin-inline-start:6px;vertical-align:middle}
+.pill.late{background:var(--late-bg);color:var(--late)}
+.pill.owed{background:var(--owed-bg);color:var(--owed)}
+.pill.paid{background:var(--paid-bg);color:var(--paid)}
+.pill.zero{background:var(--surface-2);color:var(--muted)}
+.bal.owed{color:var(--owed)}.bal.paid{color:var(--paid)}.bal.zero{color:var(--muted)}
+
+.empty{
+  background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius-lg);
+  padding:28px 18px;text-align:center;color:var(--muted);box-shadow:var(--shadow-sm);
+}
+.empty strong{display:block;color:var(--ink);font-family:var(--font-display);font-size:1.08rem;margin-bottom:4px}
+
+/* Forms & Sheets */
+.sheet{
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-xl);
+  padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-md);
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:600px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.84rem;font-weight:600;color:var(--muted)}
+.field input,.field textarea,.field select{
+  border:1px solid var(--line);background:var(--surface-2);border-radius:10px;
+  padding:10px 12px;min-height:46px;width:100%;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);background:var(--surface)}
+.field textarea{min-height:68px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.detail-head{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);
+  padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-sm);
+}
+.detail-head .big{font-family:var(--font-display);font-weight:800;font-size:2.05rem;line-height:1.2}
+.detail-head .sub{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.back{align-self:flex-start}
+
+.hist{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.hist li{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);min-width:0}
+.hist li:last-child{border-bottom:0}
+.hist .what{flex:1;min-width:0}
+.hist .what b{font-weight:700}
+.hist .what span{display:block;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.hist .amt{font-family:var(--font-display);font-weight:800;white-space:nowrap}
+.hist .amt.debt{color:var(--owed)}.hist .amt.pay{color:var(--paid)}
+
+.install-bar{
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  color:#ffffff;border-radius:var(--radius-lg);padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  box-shadow:var(--shadow-md);
+}
+.install-bar span{font-weight:600;font-size:.92rem}
+.install-bar button{background:#ffffff;color:#1d4ed8;border:0;border-radius:9px;padding:7px 14px;font-weight:700;min-height:36px}
+
+.toast{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:20;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.toast div{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:11px;font-size:.92rem;font-weight:600;max-width:100%;box-shadow:var(--shadow-md)}
+.note{font-size:.82rem;color:var(--muted)}
+.backup-bar{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 14px;margin-top:6px;
+  box-shadow:var(--shadow-sm);
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div id="install-banner" class="install-bar" hidden>
+    <span>ثبّت البرنامج على شاشة التليفون للعمل السريع بدون إنترنت</span>
+    <button type="button" id="btn-install">تثبيت التطبيق</button>
+  </div>
+
+  <header class="top">
+    <div class="brand-box">
+      <div class="brand-badge" aria-hidden="true">د</div>
+      <div>
+        <h1>دفتر التحصيل والمنتجات</h1>
+        <p>العملاء، المنتجات، أسعار التليفونات، وقسم الصيانة</p>
+      </div>
+    </div>
+    <div class="top-actions" id="top-actions"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="أقسام البرنامج">
+    <button type="button" class="tab-btn" role="tab" id="tab-customers" data-tab="customers" aria-selected="true">العملاء</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-products" data-tab="products" aria-selected="false">المنتجات</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-phones" data-tab="phones" aria-selected="false">أسعار التليفونات</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-repairs" data-tab="repairs" aria-selected="false">الصيانة</button>
+  </nav>
+
+  <!-- إضافة عميل جديد -->
+  <section class="sheet" id="new-customer" hidden aria-label="إضافة عميل">
+    <h2>عميل جديد</h2>
+    <div class="field"><label for="c-name">الاسم</label><input id="c-name" autocomplete="off"></div>
+    <div class="field"><label for="c-phone">رقم الموبايل (اختياري)</label><input id="c-phone" inputmode="tel" autocomplete="off" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="c-note">ملاحظة (اختياري)</label><input id="c-note" autocomplete="off"></div>
+    <div class="actions">
+      <button class="btn primary" id="c-save" type="button">حفظ العميل</button>
+      <button class="btn" id="c-cancel" type="button">إلغاء</button>
+    </div>
+  </section>
+
+  <!-- إضافة أو تعديل منتج -->
+  <section class="sheet" id="product-sheet" hidden aria-label="بيانات المنتج">
+    <h2 id="p-sheet-title">إضافة منتج جديد</h2>
+    <input type="hidden" id="p-edit-id">
+    <div class="grid-2">
+      <div class="field"><label for="p-name">اسم المنتج</label><input id="p-name" autocomplete="off" placeholder="مثال: سكر 1 كجم أو شاحن أصلي"></div>
+      <div class="field"><label for="p-price">السعر (ج.م)</label><input id="p-price" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" placeholder="0"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="p-qty">العدد الكلي في المحل</label><input id="p-qty" inputmode="numeric" autocomplete="off" dir="ltr" style="text-align:right" placeholder="0"></div>
+      <div class="field" id="p-sold-wrap" hidden><label for="p-sold">عدد البيع (المباع حتى الآن)</label><input id="p-sold" inputmode="numeric" autocomplete="off" dir="ltr" style="text-align:right" placeholder="0"></div>
+      <div class="field" id="p-note-wrap"><label for="p-note">ملاحظة (اختياري)</label><input id="p-note" autocomplete="off" placeholder="مثال: كرتونة أو لون أو مقاس"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="p-save" type="button">حفظ المنتج</button>
+      <button class="btn" id="p-cancel" type="button">إلغاء</button>
+    </div>
+  </section>
+
+  <!-- إضافة أو تعديل تليفون -->
+  <section class="sheet" id="phone-sheet" hidden aria-label="بيانات التليفون">
+    <h2 id="ph-sheet-title">إضافة تليفون جديد</h2>
+    <input type="hidden" id="ph-edit-id">
+    <div class="grid-2">
+      <div class="field"><label for="ph-brand">الماركة (مثال: Samsung / Xiaomi / Apple)</label><input id="ph-brand" autocomplete="off"></div>
+      <div class="field"><label for="ph-name">اسم الموديل</label><input id="ph-name" autocomplete="off" placeholder="مثال: Redmi Note 13"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="ph-storage">المساحات والأسعار (كل نسخة بفاصلة)</label><input id="ph-storage" autocomplete="off" placeholder="مثال: 128/6: 8500, 256/8: 9800"></div>
+      <div class="field"><label for="ph-price">السعر الأساسي (ج.م)</label><input id="ph-price" inputmode="decimal" dir="ltr" style="text-align:right" placeholder="0"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="ph-screen">الشاشة</label><input id="ph-screen" autocomplete="off" placeholder="مثال: 6.67 AMOLED 120Hz"></div>
+      <div class="field"><label for="ph-cpu">المعالج</label><input id="ph-cpu" autocomplete="off" placeholder="مثال: Snapdragon 685"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="ph-cam">الكاميرا</label><input id="ph-cam" autocomplete="off" placeholder="مثال: 108MP + 8MP + 2MP"></div>
+      <div class="field"><label for="ph-bat">البطارية والشحن</label><input id="ph-bat" autocomplete="off" placeholder="مثال: 5000mAh / 33W"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="ph-shape">الشكل / التصميم</label>
+        <select id="ph-shape">
+          <option value="island">جزيرة ديناميكية / آيفون</option>
+          <option value="punch">ثقب في المنتصف (أندرويد حديث)</option>
+          <option value="triple">3 كاميرات رأسية (سامسونج)</option>
+          <option value="circle">كاميرا دائرية كبيرة (شاومي/ريلمي)</option>
+        </select>
+      </div>
+      <div class="field"><label for="ph-img">صورة التليفون (اختياري)</label><input id="ph-img" type="file" accept="image/*"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="ph-save" type="button">حفظ التليفون</button>
+      <button class="btn" id="ph-cancel" type="button">إلغاء</button>
+    </div>
+  </section>
+
+  <!-- إضافة أو تعديل جهاز صيانة -->
+  <section class="sheet" id="repair-sheet" hidden aria-label="بيانات الصيانة">
+    <h2 id="r-sheet-title">تسجيل جهاز صيانة جديد</h2>
+    <input type="hidden" id="r-edit-id">
+    <div class="grid-2">
+      <div class="field"><label for="r-device">اسم الجهاز</label><input id="r-device" autocomplete="off" placeholder="مثال: iPhone 12 أو Galaxy A24"></div>
+      <div class="field"><label for="r-customer">اسم العميل</label><input id="r-customer" autocomplete="off" placeholder="اسم صاحب الجهاز"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="r-phone">رقم موبايل العميل</label><input id="r-phone" inputmode="tel" autocomplete="off" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="r-formula">الصيغة / العطل الذي يحتاجه الجهاز</label><input id="r-formula" autocomplete="off" placeholder="مثال: تفليش سوفت وير / فك FRP / تغيير شاشة"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field"><label for="r-cost">التكلفة الإجمالية (ج.م)</label><input id="r-cost" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" placeholder="0"></div>
+      <div class="field"><label for="r-deposit">العربون / المدفوع (ج.م)</label><input id="r-deposit" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" placeholder="0"></div>
+      <div class="field"><label for="r-rem-preview">الباقي (ج.م)</label><input id="r-rem-preview" type="text" readonly dir="ltr" style="text-align:right;font-weight:700" value="0"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="r-lock">رمز القفل / النمط (اختياري)</label><input id="r-lock" autocomplete="off" placeholder="مثال: 1234 أو حرف Z"></div>
+      <div class="field"><label for="r-password">الباسورد / حساب الجهاز (اختياري)</label><input id="r-password" autocomplete="off" placeholder="مثال: باسورد الشاشة أو iCloud / Google"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field"><label for="r-pickup">موعد استلام الجهاز</label><input id="r-pickup" type="date"></div>
+      <div class="field"><label for="r-status">حالة الجهاز</label>
+        <select id="r-status">
+          <option value="pending">قيد الصيانة</option>
+          <option value="ready">جاهز للاستلام</option>
+          <option value="delivered">تم التسليم للعميل</option>
+        </select>
+      </div>
+      <div class="field"><label for="r-note">ملاحظات إضافية (اختياري)</label><input id="r-note" autocomplete="off" placeholder="مثال: استلم بدون شاحن"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="r-save" type="button">حفظ الصيانة</button>
+      <button class="btn" id="r-cancel" type="button">إلغاء</button>
+    </div>
+  </section>
+
+  <main id="main"></main>
+
+  <footer class="backup-bar">
+    <button type="button" class="btn small" id="btn-export">تصدير نسخة احتياطية</button>
+    <button type="button" class="btn small" id="btn-import">استعادة نسخة</button>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+  </footer>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---------- PWA Install & Service Worker ---------- */
+  var deferredPrompt = null;
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    var b = document.getElementById('install-banner');
+    if (b) b.hidden = false;
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredPrompt = null;
+    var b = document.getElementById('install-banner');
+    if (b) b.hidden = true;
+  });
+  document.getElementById('btn-install').addEventListener('click', async function(){
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('install-banner').hidden = true;
+  });
+
+  /* ---------- SVG Phone Mockups ---------- */
+  function phoneSvg(shape, color){
+    color = color || '#1d4ed8';
+    var frame = '<rect x="14" y="8" width="52" height="88" rx="10" fill="#16202e" stroke="#465468" stroke-width="2"/>';
+    var screen = '<rect x="18" y="12" width="44" height="80" rx="7" fill="'+color+'" opacity="0.16"/>';
+    var detail = '';
+    if(shape === 'island'){
+      detail = '<rect x="29" y="15" width="22" height="5" rx="2.5" fill="#16202e"/>' +
+               '<rect x="21" y="26" width="18" height="18" rx="5" fill="#2a3547"/>' +
+               '<circle cx="26" cy="31" r="3" fill="#0f1520"/><circle cx="34" cy="35" r="3" fill="#0f1520"/><circle cx="26" cy="39" r="3" fill="#0f1520"/>';
+    } else if(shape === 'triple'){
+      detail = '<circle cx="40" cy="17" r="2" fill="#16202e"/>' +
+               '<circle cx="27" cy="27" r="4" fill="#16202e"/><circle cx="27" cy="37" r="4" fill="#16202e"/><circle cx="27" cy="47" r="4" fill="#16202e"/>';
+    } else if(shape === 'circle'){
+      detail = '<circle cx="40" cy="17" r="2" fill="#16202e"/>' +
+               '<circle cx="40" cy="36" r="13" fill="#2a3547" stroke="#5d6b80" stroke-width="1.5"/>' +
+               '<circle cx="35" cy="32" r="3" fill="#0f1520"/><circle cx="45" cy="32" r="3" fill="#0f1520"/><circle cx="40" cy="41" r="3" fill="#0f1520"/>';
+    } else {
+      detail = '<circle cx="40" cy="17" r="2.2" fill="#16202e"/>' +
+               '<rect x="22" y="24" width="15" height="24" rx="4" fill="#2a3547"/>' +
+               '<circle cx="29.5" cy="31" r="3.2" fill="#0f1520"/><circle cx="29.5" cy="41" r="3.2" fill="#0f1520"/>';
+    }
+    return '<svg viewBox="0 0 80 104" width="76" height="98" aria-hidden="true">' + frame + screen + detail + '</svg>';
+  }
+
+  var DEFAULT_PHONES = [
+    {
+      id: 'ph-a15', brand: 'Samsung', name: 'Galaxy A15',
+      price: 7800, storage: '128/4: 7800, 128/6: 8600, 256/8: 10200',
+      screen: '6.5" Super AMOLED 90Hz', cpu: 'Helio G99',
+      cam: '50MP + 5MP + 2MP', bat: '5000mAh / 25W', shape: 'triple', color: '#1d4ed8', img: ''
+    },
+    {
+      id: 'ph-a55', brand: 'Samsung', name: 'Galaxy A55 5G',
+      price: 18500, storage: '128/8: 18500, 256/8: 20500',
+      screen: '6.6" Super AMOLED 120Hz', cpu: 'Exynos 1480',
+      cam: '50MP + 12MP + 5MP', bat: '5000mAh / 25W', shape: 'triple', color: '#0f766e', img: ''
+    },
+    {
+      id: 'ph-rn13', brand: 'Xiaomi', name: 'Redmi Note 13',
+      price: 8900, storage: '128/6: 8900, 256/8: 10400',
+      screen: '6.67" AMOLED 120Hz', cpu: 'Snapdragon 685',
+      cam: '108MP + 8MP + 2MP', bat: '5000mAh / 33W', shape: 'punch', color: '#a16207', img: ''
+    },
+    {
+      id: 'ph-c67', brand: 'Realme', name: 'Realme C67',
+      price: 7900, storage: '128/8: 7900, 256/8: 8800',
+      screen: '6.72" IPS 90Hz', cpu: 'Snapdragon 685',
+      cam: '108MP + 2MP', bat: '5000mAh / 33W', shape: 'circle', color: '#0f766e', img: ''
+    },
+    {
+      id: 'ph-ip13', brand: 'Apple', name: 'iPhone 13',
+      price: 34500, storage: '128GB: 34500, 256GB: 39500',
+      screen: '6.1" Super Retina XDR', cpu: 'Apple A15 Bionic',
+      cam: '12MP + 12MP (OIS)', bat: '3240mAh / 20W', shape: 'island', color: '#1d4ed8', img: ''
+    },
+    {
+      id: 'ph-ip15', brand: 'Apple', name: 'iPhone 15',
+      price: 46500, storage: '128GB: 46500, 256GB: 52500',
+      screen: '6.1" Super Retina XDR', cpu: 'Apple A16 Bionic',
+      cam: '48MP + 12MP', bat: '3349mAh / USB-C', shape: 'island', color: '#526077', img: ''
+    }
+  ];
+
+  /* ---------- App State ---------- */
+  var OVERDUE_DAYS = 30;
+  var LS_KEY = 'collection-book-v2';
+  var $ = function(s){ return document.querySelector(s); };
+  var pendingPhoneImg = '';
+
+  var state = {
+    tab: 'customers',
+    customers: [],
+    entries: [],
+    products: [],
+    sales: [],
+    phones: [],
+    repairs: [],
+    view: null,
+    filter: 'all',
+    pFilter: 'all',
+    phBrand: 'all',
+    rFilter: 'all',
+    q: '',
+    pq: '',
+    phq: '',
+    rq: '',
+    form: null,
+    saleModal: null,
+    confirmDel: null
+  };
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmt(n){ return new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(+n || 0); }
+  function parseNum(val){
+    if(val == null) return NaN;
+    var clean = String(val).trim()
+      .replace(/[\u0660-\u0669]/g, function(d){ return String.fromCharCode(d.charCodeAt(0) - 0x660); })
+      .replace(/[\u06F0-\u06F9]/g, function(d){ return String.fromCharCode(d.charCodeAt(0) - 0x6F0); })
+      .replace(',', '.');
+    return parseFloat(clean);
+  }
+  function today(){
+    var d = new Date();
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function dayMs(day){ return Date.parse((day || today()) + 'T12:00:00'); }
+  function niceDay(day){
+    if(!day) return 'غير محدد';
+    try{ return new Date(dayMs(day)).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short',year:'numeric'}); }
+    catch(e){ return day; }
+  }
+  function toast(msg){
+    var t = $('#toast');
+    t.innerHTML = '<div>' + esc(msg) + '</div>';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.innerHTML = ''; }, 2800);
+  }
+  function uid(){ return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  function loadData(){
+    try{
+      var raw = localStorage.getItem(LS_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        state.customers = parsed.customers || [];
+        state.entries = parsed.entries || [];
+        state.products = parsed.products || [];
+        state.sales = parsed.sales || [];
+        state.phones = Array.isArray(parsed.phones) && parsed.phones.length ? parsed.phones : DEFAULT_PHONES.slice();
+        state.repairs = Array.isArray(parsed.repairs) ? parsed.repairs : [];
+      } else {
+        var oldRaw = localStorage.getItem('collection-book-v1');
+        if(oldRaw){
+          var oldParsed = JSON.parse(oldRaw);
+          state.customers = oldParsed.customers || [];
+          state.entries = oldParsed.entries || [];
+        }
+        state.phones = DEFAULT_PHONES.slice();
+      }
+    }catch(e){
+      state.phones = DEFAULT_PHONES.slice();
+    }
+  }
+  function saveData(){
+    try{
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        customers: state.customers,
+        entries: state.entries,
+        products: state.products,
+        sales: state.sales,
+        phones: state.phones,
+        repairs: state.repairs
+      }));
+    }catch(e){
+      toast('تعذّر الحفظ على ذاكرة الجهاز');
+    }
+  }
+
+  /* ---------- Export / Import Backup ---------- */
+  $('#btn-export').addEventListener('click', function(){
+    var payload = JSON.stringify({
+      customers: state.customers,
+      entries: state.entries,
+      products: state.products,
+      sales: state.sales,
+      phones: state.phones,
+      repairs: state.repairs,
+      exportedAt: new Date().toISOString()
+    }, null, 2);
+    var blob = new Blob([payload], {type: 'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'daftar-tahsiel-backup-' + today() + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('تم تحميل النسخة الاحتياطية');
+  });
+  $('#btn-import').addEventListener('click', function(){ $('#import-file').click(); });
+  $('#import-file').addEventListener('change', function(ev){
+    var f = ev.target.files && ev.target.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var parsed = JSON.parse(reader.result);
+        state.customers = Array.isArray(parsed.customers) ? parsed.customers : [];
+        state.entries = Array.isArray(parsed.entries) ? parsed.entries : [];
+        state.products = Array.isArray(parsed.products) ? parsed.products : [];
+        state.sales = Array.isArray(parsed.sales) ? parsed.sales : [];
+        state.phones = Array.isArray(parsed.phones) ? parsed.phones : DEFAULT_PHONES.slice();
+        state.repairs = Array.isArray(parsed.repairs) ? parsed.repairs : [];
+        saveData();
+        state.view = null;
+        render();
+        toast('تمت استعادة البيانات بنجاح');
+      }catch(err){
+        toast('الملف غير صالح');
+      }
+      ev.target.value = '';
+    };
+    reader.readAsText(f);
+  });
+
+  $('#ph-img').addEventListener('change', function(ev){
+    var f = ev.target.files && ev.target.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){ pendingPhoneImg = reader.result || ''; };
+    reader.readAsDataURL(f);
+  });
+
+  /* ---------- derived data ---------- */
+  function computeCustomers(){
+    var by = {};
+    state.customers.forEach(function(c){ by[c.id] = {c:c, debt:0, paid:0, last:0, count:0}; });
+    state.entries.forEach(function(e){
+      var r = by[e.customerId]; if(!r) return;
+      if(e.type === 'payment') r.paid += (+e.amount || 0);
+      else r.debt += (+e.amount || 0);
+      var t = dayMs(e.day) || 0;
+      if(t > r.last) r.last = t;
+      r.count++;
+    });
+    var now = Date.now(), out = [];
+    Object.keys(by).forEach(function(k){
+      var r = by[k];
+      r.bal = Math.round((r.debt - r.paid) * 100) / 100;
+      r.overdue = r.bal > 0 && r.last && (now - r.last) / 86400000 > OVERDUE_DAYS;
+      r.days = r.last ? Math.floor((now - r.last) / 86400000) : 0;
+      out.push(r);
+    });
+    out.sort(function(a,b){
+      return (b.overdue - a.overdue) || (b.bal - a.bal) || a.c.name.localeCompare(b.c.name, 'ar');
+    });
+    return out;
+  }
+
+  function computeProducts(){
+    var soldMap = {};
+    state.sales.forEach(function(s){
+      soldMap[s.productId] = (soldMap[s.productId] || 0) + (+s.qty || 0);
+    });
+    return state.products.map(function(p){
+      var totalQty = Math.max(0, +p.qty || 0);
+      var soldFromSales = soldMap[p.id] || 0;
+      var manualSold = Math.max(0, +p.baseSold || 0);
+      var sold = Math.max(0, manualSold + soldFromSales);
+      var remaining = Math.round((totalQty - sold) * 100) / 100;
+      var price = Math.max(0, +p.price || 0);
+      return { p: p, qty: totalQty, sold: sold, remaining: remaining, price: price, stockValue: Math.max(0, remaining) * price };
+    }).sort(function(a,b){ return a.p.name.localeCompare(b.p.name, 'ar'); });
+  }
+
+  function calcRepairRemaining(cost, deposit){
+    var c = Math.max(0, +cost || 0);
+    var d = Math.max(0, +deposit || 0);
+    return Math.round(Math.max(0, c - d) * 100) / 100;
+  }
+
+  function updateRepairRemPreview(){
+    var cVal = parseNum($('#r-cost').value);
+    var dVal = parseNum($('#r-deposit').value);
+    var rem = calcRepairRemaining(isNaN(cVal) ? 0 : cVal, isNaN(dVal) ? 0 : dVal);
+    var prev = $('#r-rem-preview');
+    if(prev) prev.value = fmt(rem) + ' ج.م';
+  }
+
+  /* ---------- rendering ---------- */
+  function hideAllSheets(){
+    $('#new-customer').hidden = true;
+    $('#product-sheet').hidden = true;
+    $('#phone-sheet').hidden = true;
+    $('#repair-sheet').hidden = true;
+  }
+
+  function render(){
+    $('#tab-customers').setAttribute('aria-selected', state.tab === 'customers');
+    $('#tab-products').setAttribute('aria-selected', state.tab === 'products');
+    $('#tab-phones').setAttribute('aria-selected', state.tab === 'phones');
+    $('#tab-repairs').setAttribute('aria-selected', state.tab === 'repairs');
+
+    hideAllSheets();
+    var ta = $('#top-actions');
+    if(state.tab === 'customers'){
+      ta.innerHTML = '<button class="btn primary" id="btn-new-customer" type="button">+ عميل جديد</button>';
+    } else if(state.tab === 'products'){
+      ta.innerHTML = '<button class="btn primary" id="btn-new-product" type="button">+ منتج جديد</button>';
+    } else if(state.tab === 'phones'){
+      ta.innerHTML = '<button class="btn primary" id="btn-new-phone" type="button">+ تليفون جديد</button>';
+    } else {
+      ta.innerHTML = '<button class="btn primary" id="btn-new-repair" type="button">+ جهاز صيانة</button>';
+    }
+
+    var main = $('#main');
+    if(state.tab === 'customers'){
+      var rows = computeCustomers();
+      if(state.view){
+        var r = rows.filter(function(x){ return x.c.id === state.view; })[0];
+        if(!r){ state.view = null; state.form = null; }
+        else { renderCustomerDetail(main, r); return; }
+      }
+      renderCustomerList(main, rows);
+    } else if(state.tab === 'products'){
+      renderProductsTab(main, computeProducts());
+    } else if(state.tab === 'phones'){
+      renderPhonesTab(main);
+    } else {
+      renderRepairsTab(main);
+    }
+  }
+
+  function chip(k, l, active){
+    return '<button type="button" class="chip" data-act="filter" data-k="' + esc(k) + '" aria-pressed="' + (active === k) + '">' + esc(l) + '</button>';
+  }
+
+  /* ---------- customers ---------- */
+  function renderCustomerList(main, rows){
+    var total = 0, late = 0, td = today(), collected = 0;
+    rows.forEach(function(r){ if(r.bal > 0) total += r.bal; if(r.overdue) late++; });
+    state.entries.forEach(function(e){ if(e.type === 'payment' && e.day === td) collected += (+e.amount || 0); });
+
+    var q = state.q.trim().toLowerCase();
+    var shown = rows.filter(function(r){
+      if(q && (r.c.name.toLowerCase().indexOf(q) < 0 && String(r.c.phone || '').indexOf(q) < 0)) return false;
+      if(state.filter === 'owed') return r.bal > 0;
+      if(state.filter === 'late') return r.overdue;
+      if(state.filter === 'paid') return r.bal <= 0 && r.count > 0;
+      return true;
+    });
+
+    var html = '<div class="summary">' +
+      '<div class="stat main"><div class="k">إجمالي المتبقي عند العملاء</div><div class="v"><span class="num">' + fmt(total) + '</span> <small>ج.م</small></div></div>' +
+      '<div class="stat good"><div class="k">تحصيل اليوم</div><div class="v"><span class="num">' + fmt(collected) + '</span> <small>ج.م</small></div></div>' +
+      '<div class="stat"><div class="k">متأخرون +' + OVERDUE_DAYS + ' يوم</div><div class="v"><span class="num">' + late + '</span> <small>عميل</small></div></div>' +
+    '</div>' +
+    '<div class="tools" style="margin-top:14px">' +
+      '<input class="search" id="search-customers" type="search" placeholder="ابحث عن عميل بالاسم أو الرقم" value="' + esc(state.q) + '" autocomplete="off">' +
+      '<div class="chips" role="group">' +
+        chip('all','الكل',state.filter) + chip('owed','عليهم رصيد',state.filter) + chip('late','متأخرون',state.filter) + chip('paid','مسددون',state.filter) +
+      '</div></div>';
+
+    if(!rows.length){
+      html += '<div class="empty" style="margin-top:12px"><strong>الدفتر فارغ</strong>اضغط «+ عميل جديد» لتسجيل أول عميل.</div>';
+    } else if(!shown.length){
+      html += '<div class="empty" style="margin-top:12px">لا يوجد عملاء مطابقون.</div>';
+    } else {
+      html += '<ul class="list" style="margin-top:12px">' + shown.map(function(r){
+        var cls = r.bal > 0 ? 'owed' : (r.count ? 'paid' : 'zero');
+        var pill = r.overdue ? '<span class="pill late">متأخر ' + r.days + ' يوم</span>' :
+          (r.bal > 0 ? '<span class="pill owed">عليه رصيد</span>' : (r.count ? '<span class="pill paid">مسدد</span>' : ''));
+        var meta = [r.c.phone, r.c.note].filter(Boolean).join(' · ');
+        return '<li><button type="button" class="row" data-act="open-cust" data-id="' + esc(r.c.id) + '">' +
+          '<div class="who"><div class="name">' + esc(r.c.name) + pill + '</div>' + (meta ? '<div class="meta">' + esc(meta) + '</div>' : '') + '</div>' +
+          '<div class="bal ' + cls + '"><span class="num">' + fmt(Math.abs(r.bal)) + '</span> <small>ج.م</small></div>' +
+        '</button></li>';
+      }).join('') + '</ul>';
+    }
+
+    var focused = document.activeElement && document.activeElement.id === 'search-customers';
+    var pos = focused ? document.activeElement.selectionStart : 0;
+    main.innerHTML = html;
+    if(focused){ var s2 = $('#search-customers'); if(s2){ s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} } }
+  }
+
+  function waLink(c, bal){
+    var p = String(c.phone || '').replace(/\D/g, '');
+    if(!p) return '';
+    if(p.charAt(0) === '0') p = '20' + p.slice(1);
+    var msg = 'السلام عليكم ' + c.name + '، نذكّرك بأن المتبقي عليك للمحل ' + fmt(bal) + ' جنيه. شكراً لتعاملك معنا.';
+    return 'https://wa.me/' + p + '?text=' + encodeURIComponent(msg);
+  }
+
+  function renderCustomerDetail(main, r){
+    var c = r.c;
+    var hist = state.entries.filter(function(e){ return e.customerId === c.id; })
+      .sort(function(a,b){ return (b.day > a.day ? 1 : b.day < a.day ? -1 : 0) || ((b.createdAt || 0) - (a.createdAt || 0)); });
+    var cls = r.bal > 0 ? 'owed' : 'paid';
+    var wa = r.bal > 0 ? waLink(c, r.bal) : '';
+
+    var html = '<div style="display:flex;flex-direction:column;gap:12px">' +
+      '<button type="button" class="btn small back" data-act="back-cust">→ كل العملاء</button>' +
+      '<div class="detail-head">' +
+        '<h2>' + esc(c.name) + (r.overdue ? '<span class="pill late">متأخر ' + r.days + ' يوم</span>' : '') + '</h2>' +
+        '<div class="sub">' + (c.phone ? '<span class="num">' + esc(c.phone) + '</span>' : 'بدون رقم موبايل') + (c.note ? ' · ' + esc(c.note) : '') + '</div>' +
+        '<div class="big bal ' + cls + '"><span class="num">' + fmt(Math.abs(r.bal)) + '</span> <small style="font-size:1rem;font-weight:600">ج.م ' +
+          (r.bal > 0 ? 'متبقية عليه' : (r.bal < 0 ? 'رصيد له عندنا' : 'لا يوجد متبقي')) + '</small></div>' +
+        '<div class="sub">إجمالي الآجل <span class="num">' + fmt(r.debt) + '</span> · إجمالي المدفوع <span class="num">' + fmt(r.paid) + '</span></div>' +
+      '</div>' +
+      '<div class="actions">' +
+        '<button type="button" class="btn good" data-act="form" data-k="payment">تحصيل دفعة</button>' +
+        '<button type="button" class="btn primary" data-act="form" data-k="debt">فاتورة آجلة</button>' +
+        (wa ? '<a class="btn" href="' + esc(wa) + '" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">تذكير واتساب</a>' : '') +
+      '</div>';
+
+    if(state.form){
+      var isPay = state.form.type === 'payment';
+      html += '<section class="sheet">' +
+        '<h2>' + (isPay ? 'تحصيل دفعة' : 'فاتورة آجلة') + '</h2>' +
+        '<div class="field"><label for="e-amount">المبلغ (ج.م)</label><input id="e-amount" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right"></div>' +
+        (isPay && r.bal > 0 ? '<div><button type="button" class="btn small" data-act="fillall">سداد المتبقي كله (' + fmt(r.bal) + ')</button></div>' : '') +
+        '<div class="field"><label for="e-day">التاريخ</label><input id="e-day" type="date" value="' + esc(state.form.day) + '"></div>' +
+        '<div class="field"><label for="e-note">' + (isPay ? 'ملاحظة (اختياري)' : 'البيان (اختياري)') + '</label><input id="e-note" autocomplete="off"></div>' +
+        '<div class="actions"><button type="button" class="btn ' + (isPay ? 'good' : 'primary') + '" data-act="saveentry">حفظ</button><button type="button" class="btn" data-act="cancelform">إلغاء</button></div>' +
+      '</section>';
+    }
+
+    html += '<h2>كشف الحساب</h2>';
+    if(!hist.length){
+      html += '<div class="empty">لا توجد حركات بعد.</div>';
+    } else {
+      html += '<ul class="hist">' + hist.map(function(e){
+        var pay = e.type === 'payment';
+        var del = state.confirmDel === e.id
+          ? '<button type="button" class="btn small danger" data-act="delyes" data-id="' + esc(e.id) + '">تأكيد الحذف</button>'
+          : '<button type="button" class="btn small" data-act="delask" data-id="' + esc(e.id) + '">حذف</button>';
+        return '<li><div class="what"><b>' + (pay ? 'تحصيل' : 'آجل') + '</b><span>' + esc(niceDay(e.day)) + (e.note ? ' · ' + esc(e.note) : '') + '</span></div>' +
+          '<div class="amt ' + (pay ? 'pay' : 'debt') + '">' + (pay ? '−' : '+') + '<span class="num">' + fmt(+e.amount || 0) + '</span></div>' + del + '</li>';
+      }).join('') + '</ul>';
+    }
+
+    html += '<div style="margin-top:8px"><button type="button" class="btn small danger" data-act="' + (state.confirmDel === 'cust' ? 'custyes' : 'custask') + '">' +
+      (state.confirmDel === 'cust' ? 'تأكيد حذف العميل وكل حركاته' : 'حذف العميل') + '</button></div></div>';
+
+    main.innerHTML = html;
+    var amt = $('#e-amount');
+    if(amt && state.form && state.form.focus){ state.form.focus = false; amt.focus(); }
+  }
+
+  /* ---------- products ---------- */
+  function renderProductsTab(main, items){
+    var totalQty = 0, totalSold = 0, totalRem = 0, totalStockVal = 0;
+    items.forEach(function(it){
+      totalQty += it.qty; totalSold += it.sold; totalRem += Math.max(0, it.remaining); totalStockVal += it.stockValue;
+    });
+
+    var pq = state.pq.trim().toLowerCase();
+    var shown = items.filter(function(it){
+      if(pq && it.p.name.toLowerCase().indexOf(pq) < 0 && String(it.p.note || '').toLowerCase().indexOf(pq) < 0) return false;
+      if(state.pFilter === 'low') return it.remaining <= 3 && it.remaining > 0;
+      if(state.pFilter === 'out') return it.remaining <= 0;
+      if(state.pFilter === 'sold') return it.sold > 0;
+      return true;
+    });
+
+    var html = '<div class="summary four">' +
+      '<div class="stat"><div class="k">إجمالي العدد بالمحل</div><div class="v"><span class="num">' + fmt(totalQty) + '</span> <small>قطعة</small></div></div>' +
+      '<div class="stat good"><div class="k">إجمالي عدد البيع</div><div class="v"><span class="num">' + fmt(totalSold) + '</span> <small>قطعة</small></div></div>' +
+      '<div class="stat main"><div class="k">إجمالي عدد الباقي</div><div class="v"><span class="num">' + fmt(totalRem) + '</span> <small>قطعة</small></div></div>' +
+      '<div class="stat"><div class="k">قيمة المتبقي بالسعر</div><div class="v"><span class="num">' + fmt(totalStockVal) + '</span> <small>ج.م</small></div></div>' +
+    '</div>';
+
+    if(state.saleModal){
+      var target = items.filter(function(x){ return x.p.id === state.saleModal.productId; })[0];
+      if(target){
+        var custOpts = '<option value="">بيع نقدي مباشر (بدون ربط بعميل)</option>' +
+          state.customers.map(function(c){ return '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (آجل على العميل)</option>'; }).join('');
+        var qVal = state.saleModal.qty || 1;
+        html += '<section class="sheet" style="margin-top:14px">' +
+          '<h2>تسجيل بيع: ' + esc(target.p.name) + '</h2>' +
+          '<div class="note">سعر الوحدة: <strong class="num">' + fmt(target.price) + '</strong> ج.م · المتبقي حالياً: <strong class="num">' + fmt(target.remaining) + '</strong></div>' +
+          '<div class="grid-2">' +
+            '<div class="field"><label for="s-qty">العدد المباع</label><input id="s-qty" inputmode="decimal" dir="ltr" style="text-align:right" value="' + esc(qVal) + '"></div>' +
+            '<div class="field"><label for="s-cust">نوع البيع</label><select id="s-cust">' + custOpts + '</select></div>' +
+          '</div>' +
+          '<div class="field"><label for="s-note">ملاحظة (اختياري)</label><input id="s-note" autocomplete="off"></div>' +
+          '<div class="note">الإجمالي المستحق لهذا البيع: <strong class="num" id="s-total">' + fmt(qVal * target.price) + '</strong> ج.م</div>' +
+          '<div class="actions"><button type="button" class="btn good" data-act="confirmsale" data-id="' + esc(target.p.id) + '">تأكيد البيع</button><button type="button" class="btn" data-act="cancelsale">إلغاء</button></div>' +
+        '</section>';
+      }
+    }
+
+    html += '<div class="tools" style="margin-top:14px">' +
+      '<input class="search" id="search-products" type="search" placeholder="ابحث عن منتج بالاسم أو الملاحظة" value="' + esc(state.pq) + '" autocomplete="off">' +
+      '<div class="chips" role="group">' +
+        chip('all','الكل',state.pFilter) + chip('sold','تم بيعه',state.pFilter) + chip('low','قارب على النفاد (≤ 3)',state.pFilter) + chip('out','نفد الباقي',state.pFilter) +
+      '</div></div>';
+
+    if(!items.length){
+      html += '<div class="empty" style="margin-top:12px"><strong>لا توجد منتجات بعد</strong>اضغط «+ منتج جديد» لإضافة منتجات المحل.</div>';
+    } else if(!shown.length){
+      html += '<div class="empty" style="margin-top:12px">لا توجد منتجات مطابقة.</div>';
+    } else {
+      html += '<div class="list" style="margin-top:12px">' + shown.map(function(it){
+        var p = it.p;
+        var remCls = it.remaining <= 0 ? 'owed' : (it.remaining <= 3 ? 'late' : 'paid');
+        var pill = it.remaining <= 0 ? '<span class="pill owed">نفد الباقي</span>' : (it.remaining <= 3 ? '<span class="pill late">الباقي قليل</span>' : '');
+        var delBtn = state.confirmDel === 'prod-' + p.id
+          ? '<button type="button" class="btn small danger" data-act="prod-delyes" data-id="' + esc(p.id) + '">تأكيد الحذف</button>'
+          : '<button type="button" class="btn small danger" data-act="prod-delask" data-id="' + esc(p.id) + '">حذف</button>';
+        return '<div class="prod-card">' +
+          '<div class="prod-top">' +
+            '<div><div class="name">' + esc(p.name) + pill + '</div>' + (p.note ? '<div class="meta">' + esc(p.note) + '</div>' : '') + '</div>' +
+            '<div class="actions"><button type="button" class="btn small good" data-act="opensale" data-id="' + esc(p.id) + '"' + (it.remaining <= 0 ? ' disabled' : '') + '>+ بيع</button><button type="button" class="btn small" data-act="editprod" data-id="' + esc(p.id) + '">تعديل</button>' + delBtn + '</div>' +
+          '</div>' +
+          '<div class="prod-metrics">' +
+            '<div class="m-box"><div class="mk">العدد</div><div class="mv"><span class="num">' + fmt(it.qty) + '</span></div></div>' +
+            '<div class="m-box"><div class="mk">عدد البيع</div><div class="mv" style="color:var(--paid)"><span class="num">' + fmt(it.sold) + '</span></div></div>' +
+            '<div class="m-box"><div class="mk">عدد الباقي</div><div class="mv"><span class="pill ' + remCls + '" style="margin:0"><span class="num">' + fmt(it.remaining) + '</span></span></div></div>' +
+            '<div class="m-box"><div class="mk">السعر</div><div class="mv"><span class="num">' + fmt(it.price) + '</span> <small>ج.م</small></div></div>' +
+          '</div>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+
+    var focused = document.activeElement && document.activeElement.id === 'search-products';
+    var pos = focused ? document.activeElement.selectionStart : 0;
+    main.innerHTML = html;
+    if(focused){ var s2 = $('#search-products'); if(s2){ s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} } }
+  }
+
+  /* ---------- phones catalog ---------- */
+  function parseVariants(str){
+    if(!str) return [];
+    return String(str).split(',').map(function(part){
+      var idx = part.indexOf(':');
+      if(idx < 0) return { label: part.trim(), price: '' };
+      return { label: part.slice(0, idx).trim(), price: part.slice(idx + 1).trim() };
+    }).filter(function(v){ return v.label; });
+  }
+
+  function renderPhonesTab(main){
+    var brands = [];
+    state.phones.forEach(function(ph){
+      if(ph.brand && brands.indexOf(ph.brand) < 0) brands.push(ph.brand);
+    });
+
+    var pq = state.phq.trim().toLowerCase();
+    var shown = state.phones.filter(function(ph){
+      if(state.phBrand !== 'all' && ph.brand !== state.phBrand) return false;
+      if(pq && (
+        String(ph.name || '').toLowerCase().indexOf(pq) < 0 &&
+        String(ph.brand || '').toLowerCase().indexOf(pq) < 0 &&
+        String(ph.storage || '').toLowerCase().indexOf(pq) < 0 &&
+        String(ph.cpu || '').toLowerCase().indexOf(pq) < 0
+      )) return false;
+      return true;
+    });
+
+    var html = '<div class="tools">' +
+      '<input class="search" id="search-phones" type="search" placeholder="ابحث بالموديل أو الماركة أو المساحة (مثال: 256 / iPhone / Samsung)" value="' + esc(state.phq) + '" autocomplete="off">' +
+      '<div class="chips" role="group">' +
+        chip('all', 'الكل (' + state.phones.length + ')', state.phBrand) +
+        brands.map(function(b){ return chip(b, b, state.phBrand); }).join('') +
+      '</div></div>';
+
+    if(!shown.length){
+      html += '<div class="empty" style="margin-top:12px"><strong>لا توجد تليفونات مطابقة</strong>اضغط «+ تليفون جديد» لإضافة موديل جديد بأسعاره وصورته ومواصفاته.</div>';
+    } else {
+      html += '<div class="phone-grid" style="margin-top:12px">' + shown.map(function(ph){
+        var vars = parseVariants(ph.storage);
+        var thumb = ph.img ? '<img src="' + esc(ph.img) + '" alt="' + esc(ph.name) + '">' : phoneSvg(ph.shape, ph.color);
+        var delBtn = state.confirmDel === 'ph-' + ph.id
+          ? '<button type="button" class="btn small danger" data-act="ph-delyes" data-id="' + esc(ph.id) + '">تأكيد الحذف</button>'
+          : '<button type="button" class="btn small danger" data-act="ph-delask" data-id="' + esc(ph.id) + '">حذف</button>';
+
+        return '<article class="phone-card">' +
+          '<div class="phone-head">' +
+            '<div class="phone-thumb">' + thumb + '</div>' +
+            '<div class="phone-info">' +
+              '<div class="phone-brand">' + esc(ph.brand || '') + '</div>' +
+              '<div class="phone-name">' + esc(ph.name) + '</div>' +
+              '<div class="phone-price"><span class="num">' + fmt(ph.price) + '</span> <small style="font-size:.8rem;color:var(--muted)">ج.م</small></div>' +
+            '</div>' +
+          '</div>' +
+          (vars.length ? '<div class="variant-row">' + vars.map(function(v){
+            return '<span class="variant-chip"><span class="num">' + esc(v.label) + '</span>' + (v.price ? ' <strong><span class="num">' + esc(v.price) + '</span> ج.م</strong>' : '') + '</span>';
+          }).join('') + '</div>' : '') +
+          '<div class="spec-list">' +
+            '<div class="spec-item"><b>الشاشة</b>' + esc(ph.screen || '-') + '</div>' +
+            '<div class="spec-item"><b>المعالج</b>' + esc(ph.cpu || '-') + '</div>' +
+            '<div class="spec-item"><b>الكاميرا</b>' + esc(ph.cam || '-') + '</div>' +
+            '<div class="spec-item"><b>البطارية</b>' + esc(ph.bat || '-') + '</div>' +
+          '</div>' +
+          '<div class="actions">' +
+            '<button type="button" class="btn small" data-act="editphone" data-id="' + esc(ph.id) + '">تعديل السعر / المواصفات</button>' +
+            delBtn +
+          '</div>' +
+        '</article>';
+      }).join('') + '</div>';
+    }
+
+    var focused = document.activeElement && document.activeElement.id === 'search-phones';
+    var pos = focused ? document.activeElement.selectionStart : 0;
+    main.innerHTML = html;
+    if(focused){ var s2 = $('#search-phones'); if(s2){ s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} } }
+  }
+
+  /* ---------- repairs section ---------- */
+  function statusInfo(st){
+    if(st === 'ready') return { label: 'جاهز للاستلام', cls: 'paid' };
+    if(st === 'delivered') return { label: 'تم التسليم', cls: 'zero' };
+    return { label: 'قيد الصيانة', cls: 'late' };
+  }
+
+  function repairWaLink(r){
+    var p = String(r.phone || '').replace(/\D/g, '');
+    if(!p) return '';
+    if(p.charAt(0) === '0') p = '20' + p.slice(1);
+    var dep = +r.deposit || 0;
+    var rem = calcRepairRemaining(r.cost, dep);
+    var msg = 'مرحباً ' + (r.customer || '') + '، بخصوص جهاز (' + r.device + ') — الصيغة: ' + (r.formula || 'صيانة') +
+      '، التكلفة: ' + fmt(r.cost) + ' ج.م، العربون: ' + fmt(dep) + ' ج.م، الباقي: ' + fmt(rem) + ' ج.م، موعد الاستلام: ' + niceDay(r.pickup) + '.';
+    return 'https://wa.me/' + p + '?text=' + encodeURIComponent(msg);
+  }
+
+  function renderRepairsTab(main){
+    var activeCount = 0, totalDeposit = 0, totalRemaining = 0;
+    state.repairs.forEach(function(r){
+      var dep = Math.max(0, +r.deposit || 0);
+      var rem = calcRepairRemaining(r.cost, dep);
+      if(r.status !== 'delivered') activeCount++;
+      totalDeposit += dep;
+      totalRemaining += rem;
+    });
+
+    var rq = state.rq.trim().toLowerCase();
+    var shown = state.repairs.filter(function(r){
+      if(state.rFilter === 'pending' && r.status !== 'pending') return false;
+      if(state.rFilter === 'ready' && r.status !== 'ready') return false;
+      if(state.rFilter === 'delivered' && r.status !== 'delivered') return false;
+      if(rq && (
+        String(r.device || '').toLowerCase().indexOf(rq) < 0 &&
+        String(r.customer || '').toLowerCase().indexOf(rq) < 0 &&
+        String(r.phone || '').indexOf(rq) < 0 &&
+        String(r.formula || '').toLowerCase().indexOf(rq) < 0 &&
+        String(r.lockCode || '').toLowerCase().indexOf(rq) < 0 &&
+        String(r.password || '').toLowerCase().indexOf(rq) < 0
+      )) return false;
+      return true;
+    }).sort(function(a,b){
+      var order = {pending:0, ready:1, delivered:2};
+      return ((order[a.status] || 0) - (order[b.status] || 0)) || ((b.createdAt || 0) - (a.createdAt || 0));
+    });
+
+    var html = '<div class="summary">' +
+      '<div class="stat"><div class="k">أجهزة قيد الصيانة</div><div class="v"><span class="num">' + fmt(activeCount) + '</span> <small>جهاز</small></div></div>' +
+      '<div class="stat good"><div class="k">إجمالي العربون المدفوع</div><div class="v"><span class="num">' + fmt(totalDeposit) + '</span> <small>ج.م</small></div></div>' +
+      '<div class="stat main"><div class="k">إجمالي الباقي من الصيانة</div><div class="v"><span class="num">' + fmt(totalRemaining) + '</span> <small>ج.م</small></div></div>' +
+    '</div>' +
+    '<div class="tools" style="margin-top:14px">' +
+      '<input class="search" id="search-repairs" type="search" placeholder="ابحث بالجهاز، العميل، الرقم، الصيغة، رمز القفل، أو الباسورد" value="' + esc(state.rq) + '" autocomplete="off">' +
+      '<div class="chips" role="group">' +
+        chip('all','الكل (' + state.repairs.length + ')',state.rFilter) +
+        chip('pending','قيد الصيانة',state.rFilter) +
+        chip('ready','جاهز للاستلام',state.rFilter) +
+        chip('delivered','تم التسليم',state.rFilter) +
+      '</div></div>';
+
+    if(!shown.length){
+      html += '<div class="empty" style="margin-top:12px"><strong>لا توجد أجهزة صيانة</strong>اضغط «+ جهاز صيانة» لتسجيل جهاز جديد مع التكلفة والعربون والباقي ورمز القفل والباسورد.</div>';
+    } else {
+      html += '<div class="list" style="margin-top:12px">' + shown.map(function(r){
+        var st = statusInfo(r.status);
+        var wa = repairWaLink(r);
+        var dep = Math.max(0, +r.deposit || 0);
+        var rem = calcRepairRemaining(r.cost, dep);
+        var delBtn = state.confirmDel === 'rep-' + r.id
+          ? '<button type="button" class="btn small danger" data-act="rep-delyes" data-id="' + esc(r.id) + '">تأكيد الحذف</button>'
+          : '<button type="button" class="btn small danger" data-act="rep-delask" data-id="' + esc(r.id) + '">حذف</button>';
+
+        return '<article class="repair-card">' +
+          '<div class="repair-top">' +
+            '<div>' +
+              '<div class="name">' + esc(r.device) + '<span class="pill ' + st.cls + '">' + esc(st.label) + '</span></div>' +
+              '<div class="meta">العميل: <strong>' + esc(r.customer || '-') + '</strong>' + (r.phone ? ' · <span class="num">' + esc(r.phone) + '</span>' : '') + (r.note ? ' · ' + esc(r.note) : '') + '</div>' +
+            '</div>' +
+            '<div class="bal ' + (rem > 0 ? 'owed' : 'paid') + '">الباقي: <span class="num">' + fmt(rem) + '</span> <small>ج.م</small></div>' +
+          '</div>' +
+          '<div class="repair-formula"><b>الصيغة المطلوبة للجهاز</b>' + esc(r.formula || '-') + '</div>' +
+          '<div class="repair-grid-4">' +
+            '<div class="m-box"><div class="mk">التكلفة</div><div class="mv"><span class="num">' + fmt(r.cost) + '</span> <small>ج.م</small></div></div>' +
+            '<div class="m-box"><div class="mk">العربون</div><div class="mv" style="color:var(--paid)"><span class="num">' + fmt(dep) + '</span> <small>ج.م</small></div></div>' +
+            '<div class="m-box"><div class="mk">الباقي</div><div class="mv" style="color:' + (rem > 0 ? 'var(--owed)' : 'var(--paid)') + '"><span class="num">' + fmt(rem) + '</span> <small>ج.م</small></div></div>' +
+            '<div class="m-box"><div class="mk">موعد الاستلام</div><div class="mv" style="font-size:.9rem">' + esc(niceDay(r.pickup)) + '</div></div>' +
+          '</div>' +
+          '<div class="pass-box">' +
+            '<div>رمز القفل: <span class="pass-code"><span class="num">' + esc(r.lockCode || 'غير مسجل') + '</span></span></div>' +
+            '<div>الباسورد: <span class="pass-code"><span class="num">' + esc(r.password || 'غير مسجل') + '</span></span></div>' +
+          '</div>' +
+          '<div class="actions">' +
+            '<button type="button" class="btn small" data-act="editrepair" data-id="' + esc(r.id) + '">تعديل</button>' +
+            (r.status !== 'ready' ? '<button type="button" class="btn small good" data-act="rep-ready" data-id="' + esc(r.id) + '">جاهز للاستلام</button>' : '') +
+            (r.status !== 'delivered' ? '<button type="button" class="btn small primary" data-act="rep-done" data-id="' + esc(r.id) + '">تم التسليم</button>' : '') +
+            (wa ? '<a class="btn small" href="' + esc(wa) + '" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">واتساب العميل</a>' : '') +
+            delBtn +
+          '</div>' +
+        '</article>';
+      }).join('') + '</div>';
+    }
+
+    var focused = document.activeElement && document.activeElement.id === 'search-repairs';
+    var pos = focused ? document.activeElement.selectionStart : 0;
+    main.innerHTML = html;
+    if(focused){ var s2 = $('#search-repairs'); if(s2){ s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} } }
+  }
+
+  /* ---------- Sheets ---------- */
+  function openProductSheet(prodItem){
+    var sh = $('#product-sheet'); sh.hidden = false; state.saleModal = null;
+    if(prodItem){
+      $('#p-sheet-title').textContent = 'تعديل المنتج: ' + prodItem.p.name;
+      $('#p-edit-id').value = prodItem.p.id;
+      $('#p-name').value = prodItem.p.name;
+      $('#p-price').value = prodItem.price;
+      $('#p-qty').value = prodItem.qty;
+      $('#p-sold').value = prodItem.sold;
+      $('#p-note').value = prodItem.p.note || '';
+      $('#p-sold-wrap').hidden = false;
+    } else {
+      $('#p-sheet-title').textContent = 'إضافة منتج جديد';
+      $('#p-edit-id').value = '';
+      $('#p-name').value = ''; $('#p-price').value = ''; $('#p-qty').value = ''; $('#p-sold').value = '0'; $('#p-note').value = '';
+      $('#p-sold-wrap').hidden = true;
+    }
+    $('#p-name').focus(); sh.scrollIntoView({block: 'nearest'});
+  }
+
+  function openPhoneSheet(ph){
+    var sh = $('#phone-sheet'); sh.hidden = false;
+    pendingPhoneImg = ph ? (ph.img || '') : '';
+    $('#ph-img').value = '';
+    if(ph){
+      $('#ph-sheet-title').textContent = 'تعديل تليفون: ' + ph.name;
+      $('#ph-edit-id').value = ph.id;
+      $('#ph-brand').value = ph.brand || '';
+      $('#ph-name').value = ph.name || '';
+      $('#ph-storage').value = ph.storage || '';
+      $('#ph-price').value = ph.price || '';
+      $('#ph-screen').value = ph.screen || '';
+      $('#ph-cpu').value = ph.cpu || '';
+      $('#ph-cam').value = ph.cam || '';
+      $('#ph-bat').value = ph.bat || '';
+      $('#ph-shape').value = ph.shape || 'punch';
+    } else {
+      $('#ph-sheet-title').textContent = 'إضافة تليفون جديد';
+      $('#ph-edit-id').value = '';
+      ['ph-brand','ph-name','ph-storage','ph-price','ph-screen','ph-cpu','ph-cam','ph-bat'].forEach(function(id){ $('#'+id).value=''; });
+      $('#ph-shape').value = 'punch';
+    }
+    $('#ph-name').focus(); sh.scrollIntoView({block: 'nearest'});
+  }
+
+  function openRepairSheet(rep){
+    var sh = $('#repair-sheet'); sh.hidden = false;
+    if(rep){
+      $('#r-sheet-title').textContent = 'تعديل صيانة: ' + rep.device;
+      $('#r-edit-id').value = rep.id;
+      $('#r-device').value = rep.device || '';
+      $('#r-customer').value = rep.customer || '';
+      $('#r-phone').value = rep.phone || '';
+      $('#r-cost').value = rep.cost || '';
+      $('#r-deposit').value = rep.deposit || '';
+      $('#r-formula').value = rep.formula || '';
+      $('#r-lock').value = rep.lockCode || '';
+      $('#r-password').value = rep.password || '';
+      $('#r-pickup').value = rep.pickup || today();
+      $('#r-status').value = rep.status || 'pending';
+      $('#r-note').value = rep.note || '';
+    } else {
+      $('#r-sheet-title').textContent = 'تسجيل جهاز صيانة جديد';
+      $('#r-edit-id').value = '';
+      ['r-device','r-customer','r-phone','r-cost','r-deposit','r-formula','r-lock','r-password','r-note'].forEach(function(id){ $('#'+id).value=''; });
+      $('#r-pickup').value = today();
+      $('#r-status').value = 'pending';
+    }
+    updateRepairRemPreview();
+    $('#r-device').focus(); sh.scrollIntoView({block: 'nearest'});
+  }
+
+  document.addEventListener('click', function(ev){
+    var tabBtn = ev.target.closest('[data-tab]');
+    if(tabBtn){
+      state.tab = tabBtn.getAttribute('data-tab');
+      state.confirmDel = null;
+      state.saleModal = null;
+      render();
+      return;
+    }
+
+    if(ev.target.id === 'btn-new-customer' || ev.target.closest('#btn-new-customer')){
+      var s = $('#new-customer'); s.hidden = !s.hidden;
+      if(!s.hidden){ state.view = null; state.form = null; render(); $('#c-name').focus(); s.scrollIntoView({block:'nearest'}); }
+      return;
+    }
+    if(ev.target.id === 'c-cancel'){ $('#new-customer').hidden = true; return; }
+    if(ev.target.id === 'c-save'){
+      var name = $('#c-name').value.trim();
+      if(!name){ toast('اكتب اسم العميل'); $('#c-name').focus(); return; }
+      var c = {id: uid(), name: name, phone: $('#c-phone').value.trim(), note: $('#c-note').value.trim(), createdAt: Date.now()};
+      state.customers.push(c); saveData();
+      $('#new-customer').hidden = true; ['c-name','c-phone','c-note'].forEach(function(i){ $('#'+i).value=''; });
+      toast('تمت إضافة العميل'); state.tab = 'customers'; state.view = c.id; state.form = null; render();
+      return;
+    }
+
+    if(ev.target.id === 'btn-new-product' || ev.target.closest('#btn-new-product')){ openProductSheet(null); return; }
+    if(ev.target.id === 'p-cancel'){ $('#product-sheet').hidden = true; return; }
+    if(ev.target.id === 'p-save'){
+      var pname = $('#p-name').value.trim(), price = parseNum($('#p-price').value), qty = parseNum($('#p-qty').value);
+      var editId = $('#p-edit-id').value, note = $('#p-note').value.trim();
+      if(!pname){ toast('اكتب اسم المنتج'); $('#p-name').focus(); return; }
+      if(!(price >= 0) || isNaN(price)){ toast('اكتب سعراً صحيحاً'); $('#p-price').focus(); return; }
+      if(!(qty >= 0) || isNaN(qty)){ toast('اكتب عدداً صحيحاً'); $('#p-qty').focus(); return; }
+      if(editId){
+        var soldVal = parseNum($('#p-sold').value);
+        if(!(soldVal >= 0) || isNaN(soldVal)){ toast('اكتب عدد البيع بشكل صحيح'); $('#p-sold').focus(); return; }
+        var soldFromSales = state.sales.filter(function(s){ return s.productId === editId; }).reduce(function(acc, s){ return acc + (+s.qty || 0); }, 0);
+        var baseSold = Math.max(0, soldVal - soldFromSales);
+        state.products = state.products.map(function(p){
+          return p.id === editId ? Object.assign({}, p, {name: pname, price: price, qty: qty, baseSold: baseSold, note: note}) : p;
+        });
+        toast('تم تحديث بيانات المنتج');
+      } else {
+        state.products.push({id: uid(), name: pname, price: price, qty: qty, baseSold: 0, note: note, createdAt: Date.now()});
+        toast('تمت إضافة المنتج');
+      }
+      saveData(); $('#product-sheet').hidden = true; render();
+      return;
+    }
+
+    if(ev.target.id === 'btn-new-phone' || ev.target.closest('#btn-new-phone')){ openPhoneSheet(null); return; }
+    if(ev.target.id === 'ph-cancel'){ $('#phone-sheet').hidden = true; return; }
+    if(ev.target.id === 'ph-save'){
+      var mname = $('#ph-name').value.trim();
+      if(!mname){ toast('اكتب اسم الموديل'); $('#ph-name').focus(); return; }
+      var phEditId = $('#ph-edit-id').value;
+      var phPrice = parseNum($('#ph-price').value);
+      var obj = {
+        id: phEditId || uid(),
+        brand: $('#ph-brand').value.trim() || 'عام',
+        name: mname,
+        storage: $('#ph-storage').value.trim(),
+        price: isNaN(phPrice) ? 0 : phPrice,
+        screen: $('#ph-screen').value.trim(),
+        cpu: $('#ph-cpu').value.trim(),
+        cam: $('#ph-cam').value.trim(),
+        bat: $('#ph-bat').value.trim(),
+        shape: $('#ph-shape').value,
+        color: '#1d4ed8',
+        img: pendingPhoneImg || ''
+      };
+      if(phEditId){
+        state.phones = state.phones.map(function(x){ return x.id === phEditId ? obj : x; });
+        toast('تم تحديث التليفون');
+      } else {
+        state.phones.unshift(obj);
+        toast('تمت إضافة التليفون');
+      }
+      saveData(); $('#phone-sheet').hidden = true; render();
+      return;
+    }
+
+    if(ev.target.id === 'btn-new-repair' || ev.target.closest('#btn-new-repair')){ openRepairSheet(null); return; }
+    if(ev.target.id === 'r-cancel'){ $('#repair-sheet').hidden = true; return; }
+    if(ev.target.id === 'r-save'){
+      var rdev = $('#r-device').value.trim();
+      var rcust = $('#r-customer').value.trim();
+      var rphone = $('#r-phone').value.trim();
+      var rcost = parseNum($('#r-cost').value);
+      var rdeposit = parseNum($('#r-deposit').value);
+      var rformula = $('#r-formula').value.trim();
+      var rlock = $('#r-lock').value.trim();
+      var rpassword = $('#r-password').value.trim();
+      var rpickup = $('#r-pickup').value;
+      var rstatus = $('#r-status').value;
+      var rnote = $('#r-note').value.trim();
+      var rEditId = $('#r-edit-id').value;
+
+      if(!rdev){ toast('اكتب اسم الجهاز'); $('#r-device').focus(); return; }
+      if(!rcust){ toast('اكتب اسم العميل'); $('#r-customer').focus(); return; }
+
+      var rObj = {
+        id: rEditId || uid(),
+        device: rdev,
+        customer: rcust,
+        phone: rphone,
+        cost: isNaN(rcost) || rcost < 0 ? 0 : rcost,
+        deposit: isNaN(rdeposit) || rdeposit < 0 ? 0 : rdeposit,
+        formula: rformula,
+        lockCode: rlock,
+        password: rpassword,
+        pickup: rpickup || today(),
+        status: rstatus || 'pending',
+        note: rnote,
+        createdAt: Date.now()
+      };
+      if(rEditId){
+        state.repairs = state.repairs.map(function(x){ return x.id === rEditId ? rObj : x; });
+        toast('تم تحديث بيانات الصيانة');
+      } else {
+        state.repairs.unshift(rObj);
+        toast('تم تسجيل جهاز الصيانة');
+      }
+      saveData(); $('#repair-sheet').hidden = true; render();
+      return;
+    }
+
+    var t = ev.target.closest('[data-act]');
+    if(!t) return;
+    var act = t.getAttribute('data-act');
+
+    if(act === 'filter'){
+      if(state.tab === 'customers') state.filter = t.getAttribute('data-k');
+      else if(state.tab === 'products') state.pFilter = t.getAttribute('data-k');
+      else if(state.tab === 'phones') state.phBrand = t.getAttribute('data-k');
+      else state.rFilter = t.getAttribute('data-k');
+      render();
+    }
+    else if(act === 'open-cust'){ state.view = t.getAttribute('data-id'); state.form = null; state.confirmDel = null; window.scrollTo(0,0); render(); }
+    else if(act === 'back-cust'){ state.view = null; state.form = null; state.confirmDel = null; render(); }
+    else if(act === 'form'){ state.form = {type: t.getAttribute('data-k'), day: today(), focus: true}; render(); }
+    else if(act === 'cancelform'){ state.form = null; render(); }
+    else if(act === 'fillall'){
+      var r = computeCustomers().filter(function(x){ return x.c.id === state.view; })[0];
+      if(r) $('#e-amount').value = r.bal;
+    }
+    else if(act === 'saveentry'){
+      var f = state.form, amount = parseNum($('#e-amount').value);
+      if(!(amount > 0) || isNaN(amount)){ toast('اكتب مبلغاً صحيحاً'); $('#e-amount').focus(); return; }
+      state.entries.push({id: uid(), customerId: state.view, type: f.type, amount: amount, day: $('#e-day').value || today(), note: $('#e-note').value.trim(), createdAt: Date.now()});
+      saveData(); state.form = null; toast(f.type === 'payment' ? 'تم تسجيل التحصيل' : 'تم تسجيل الفاتورة'); render();
+    }
+    else if(act === 'delask'){ state.confirmDel = t.getAttribute('data-id'); render(); }
+    else if(act === 'delyes'){
+      var id = t.getAttribute('data-id'); state.confirmDel = null;
+      state.entries = state.entries.filter(function(e){ return e.id !== id; });
+      saveData(); toast('تم حذف الحركة'); render();
+    }
+    else if(act === 'custask'){ state.confirmDel = 'cust'; render(); }
+    else if(act === 'custyes'){
+      var cid = state.view; state.confirmDel = null;
+      state.customers = state.customers.filter(function(c){ return c.id !== cid; });
+      state.entries = state.entries.filter(function(e){ return e.customerId !== cid; });
+      saveData(); state.view = null; toast('تم حذف العميل'); render();
+    }
+    else if(act === 'opensale'){
+      $('#product-sheet').hidden = true;
+      state.saleModal = {productId: t.getAttribute('data-id'), qty: 1};
+      render();
+      var sq = $('#s-qty'); if(sq) sq.focus();
+    }
+    else if(act === 'cancelsale'){ state.saleModal = null; render(); }
+    else if(act === 'confirmsale'){
+      var pid = t.getAttribute('data-id');
+      var target = computeProducts().filter(function(x){ return x.p.id === pid; })[0];
+      if(!target) return;
+      var sqty = parseNum($('#s-qty').value), scust = $('#s-cust').value, snote = $('#s-note').value.trim();
+      if(!(sqty > 0) || isNaN(sqty)){ toast('اكتب عدداً أكبر من صفر'); $('#s-qty').focus(); return; }
+      if(sqty > target.remaining){ toast('العدد أكبر من الباقي (' + fmt(target.remaining) + ')'); $('#s-qty').focus(); return; }
+      var samt = Math.round(sqty * target.price * 100) / 100;
+      state.sales.push({id: uid(), productId: pid, productName: target.p.name, qty: sqty, unitPrice: target.price, total: samt, customerId: scust || '', day: today(), note: snote, createdAt: Date.now()});
+      if(scust && samt > 0){
+        state.entries.push({id: uid(), customerId: scust, type: 'debt', amount: samt, day: today(), note: 'بيع ' + target.p.name + ' (العدد: ' + sqty + ')' + (snote ? ' - ' + snote : ''), createdAt: Date.now()});
+      }
+      saveData(); state.saleModal = null;
+      toast(scust ? 'تم تسجيل البيع وإضافته على العميل' : 'تم تسجيل البيع وتحديث الباقي');
+      render();
+    }
+    else if(act === 'editprod'){
+      var epid = t.getAttribute('data-id');
+      var item = computeProducts().filter(function(x){ return x.p.id === epid; })[0];
+      if(item) openProductSheet(item);
+    }
+    else if(act === 'prod-delask'){ state.confirmDel = 'prod-' + t.getAttribute('data-id'); render(); }
+    else if(act === 'prod-delyes'){
+      var dpid = t.getAttribute('data-id'); state.confirmDel = null;
+      state.products = state.products.filter(function(p){ return p.id !== dpid; });
+      state.sales = state.sales.filter(function(s){ return s.productId !== dpid; });
+      saveData(); toast('تم حذف المنتج'); render();
+    }
+    else if(act === 'editphone'){
+      var ephid = t.getAttribute('data-id');
+      var ph = state.phones.filter(function(x){ return x.id === ephid; })[0];
+      if(ph) openPhoneSheet(ph);
+    }
+    else if(act === 'ph-delask'){ state.confirmDel = 'ph-' + t.getAttribute('data-id'); render(); }
+    else if(act === 'ph-delyes'){
+      var dphid = t.getAttribute('data-id'); state.confirmDel = null;
+      state.phones = state.phones.filter(function(x){ return x.id !== dphid; });
+      saveData(); toast('تم حذف التليفون'); render();
+    }
+    else if(act === 'editrepair'){
+      var erid = t.getAttribute('data-id');
+      var rep = state.repairs.filter(function(x){ return x.id === erid; })[0];
+      if(rep) openRepairSheet(rep);
+    }
+    else if(act === 'rep-ready'){
+      var rrid = t.getAttribute('data-id');
+      state.repairs = state.repairs.map(function(x){ return x.id === rrid ? Object.assign({}, x, {status: 'ready'}) : x; });
+      saveData(); toast('تم تحديث الحالة إلى: جاهز للاستلام'); render();
+    }
+    else if(act === 'rep-done'){
+      var rdid = t.getAttribute('data-id');
+      state.repairs = state.repairs.map(function(x){ return x.id === rdid ? Object.assign({}, x, {status: 'delivered'}) : x; });
+      saveData(); toast('تم تسجيل تسليم الجهاز للعميل'); render();
+    }
+    else if(act === 'rep-delask'){ state.confirmDel = 'rep-' + t.getAttribute('data-id'); render(); }
+    else if(act === 'rep-delyes'){
+      var drid = t.getAttribute('data-id'); state.confirmDel = null;
+      state.repairs = state.repairs.filter(function(x){ return x.id !== drid; });
+      saveData(); toast('تم حذف سجل الصيانة'); render();
+    }
+  });
+
+  document.addEventListener('input', function(ev){
+    if(ev.target.id === 'search-customers'){ state.q = ev.target.value; render(); }
+    else if(ev.target.id === 'search-products'){ state.pq = ev.target.value; render(); }
+    else if(ev.target.id === 'search-phones'){ state.phq = ev.target.value; render(); }
+    else if(ev.target.id === 'search-repairs'){ state.rq = ev.target.value; render(); }
+    else if(ev.target.id === 'r-cost' || ev.target.id === 'r-deposit'){ updateRepairRemPreview(); }
+    else if(ev.target.id === 's-qty' && state.saleModal){
+      var target = computeProducts().filter(function(x){ return x.p.id === state.saleModal.productId; })[0];
+      var qv = parseNum(ev.target.value);
+      var totEl = $('#s-total');
+      if(target && totEl) totEl.textContent = fmt((qv > 0 ? qv : 0) * target.price);
+    }
+  });
+
+  loadData();
+  render();
+})();
+</script>
+</body>
+</html>
